@@ -13,9 +13,11 @@ export default function Header() {
   const isHome = useMemo(() => pathname === '/' , [pathname])
   const fecthCategories = useAppStore((state) => state.fecthCategories)
   const categories = useAppStore((state) => state.categories)
+  const searchRecipies = useAppStore((state) => state.searchRecipies)
   
   useEffect(() => {
     fecthCategories()
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement, HTMLInputElement> | React.ChangeEvent<HTMLSelectElement, HTMLSelectElement>) => {
@@ -25,6 +27,19 @@ export default function Header() {
     })
   }
   
+
+  const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    // TODO: Validar
+    if (Object.values(searchFilters).includes('')) {
+      console.log('Todos los campos son obligatorios');
+      return;
+    }
+
+    // Consultar las recetas
+    searchRecipies(searchFilters)
+  }
+
   return (
     <header className={isHome ? 'bg-header bg-center bg-cover': 'bg-slate-800'}>
       <div className="mx-auto container px-5 py-16">
@@ -49,7 +64,9 @@ export default function Header() {
         {
           isHome && (
             <form
-              className="md:w-1/2 2xl:w-2/3 bg-orange-400 my-32 p-10 rounded-lg shadow space-y-6">
+              className="md:w-1/2 2xl:w-2/3 bg-orange-400 my-32 p-10 rounded-lg shadow space-y-6"
+              onSubmit={handleSubmit}
+            >
               <div className="space-y-4">
                 <label 
                   className="block text-white uppercase font-extrabold text-lg"
