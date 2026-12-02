@@ -1,6 +1,6 @@
 import axios from "axios";
-import { CategoriesAPIResponseSchema, DrinksAPIResponse } from "../utils/recipies-schema";
-import type { SearchFilter } from "../types";
+import { CategoriesAPIResponseSchema, DrinksAPIResponse, RecipeAPIResponseSchema } from "../utils/recipies-schema";
+import type { Drink, SearchFilter } from "../types";
 
 
 export async function getCategories() {
@@ -17,7 +17,15 @@ export async function getRecipies(filters: SearchFilter) {
   const { data } = await axios(url);
   const result = DrinksAPIResponse.safeParse(data);
   if(result.success) {
-    console.log(result.data)
+    return result.data
+  }
+}
+
+export async function getRecipieById(id: Drink['idDrink']) {
+  const url = `https://www.thecocktaildb.com/api/json/v1/1/lookup.php?i=${id}`;
+  const { data } = await axios(url);
+  const result = RecipeAPIResponseSchema.safeParse(data.drinks[0]);
+  if(result.success) {
     return result.data
   }
 }
