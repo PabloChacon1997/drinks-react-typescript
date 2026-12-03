@@ -2,8 +2,16 @@ import { Outlet } from "react-router";
 
 import Header from "../components/Header";
 import Modal from "../components/Modal";
+import { useAppStore } from "../store/useAppStore";
+import { useEffect } from "react";
 
 export default function Layout() {
+  const loadFromStorage = useAppStore(state => state.loadFromStorage)
+  useEffect(() => {
+    loadFromStorage()
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  
   return (
     <>
       <Header />
