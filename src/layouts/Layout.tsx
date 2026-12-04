@@ -4,6 +4,7 @@ import Header from "../components/Header";
 import Modal from "../components/Modal";
 import { useAppStore } from "../store/useAppStore";
 import { useEffect } from "react";
+import Notification from "../components/Notification";
 
 export default function Layout() {
   const loadFromStorage = useAppStore(state => state.loadFromStorage)
@@ -19,6 +20,7 @@ export default function Layout() {
         <Outlet />
       </main>
       <Modal />
+      <Notification />
     </>
   )
 }

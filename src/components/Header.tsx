@@ -14,6 +14,7 @@ export default function Header() {
   const fecthCategories = useAppStore((state) => state.fecthCategories)
   const categories = useAppStore((state) => state.categories)
   const searchRecipies = useAppStore((state) => state.searchRecipies)
+  const showNotification = useAppStore((state) => state.showNotification)
   
   useEffect(() => {
     fecthCategories()
@@ -30,9 +31,8 @@ export default function Header() {
 
   const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // TODO: Validar
     if (Object.values(searchFilters).includes('')) {
-      console.log('Todos los campos son obligatorios');
+      showNotification({ error: true, text: 'Todos los campos son obligatorios' })
       return;
     }
 
@@ -59,6 +59,11 @@ export default function Header() {
                 isActive ? "text-orange-500 uppercase font-bold":"text-white uppercase font-bold"
               }
               to={'/favorites'}>Favoritos</NavLink>
+            <NavLink 
+              className={({isActive}) => 
+                isActive ? "text-orange-500 uppercase font-bold":"text-white uppercase font-bold"
+              }
+              to={'/generate'}>Generar con IA</NavLink>
           </nav>
         </div>
         {

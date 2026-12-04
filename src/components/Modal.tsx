@@ -10,6 +10,7 @@ export default function Modal() {
   const selectRecipie = useAppStore(state => state.selectRecipie)
   const handleClickFavorite = useAppStore(state => state.handleClickFavorite)
   const favoriteExists = useAppStore(state => state.favoriteExists)
+  const showNotification = useAppStore(state => state.showNotification)
 
   const renderIngredients = () => {
     const ingredients: React.JSX.Element[] = [];
@@ -86,6 +87,7 @@ export default function Modal() {
                       onClick={() => {
                         handleClickFavorite(selectRecipie);
                         closeModal()
+                        showNotification({ error: false, text: 'Agregado/Eliminado de favoritos' })
                       }}
                     >{favoriteExists(selectRecipie.idDrink) ? 'Eliminar Favorito': 'Agregar a Favorito'}</button>
                   </div>
