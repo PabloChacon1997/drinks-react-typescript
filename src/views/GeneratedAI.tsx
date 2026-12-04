@@ -4,6 +4,8 @@ export default function GenerateAI() {
 
   const showNotification = useAppStore(state => state.showNotification)
   const generatedRecipie = useAppStore(state => state.generatedRecipie)
+  const recipe = useAppStore(state => state.recipie)
+  const isGenereting = useAppStore(state => state.isGenereting)
   
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -38,7 +40,8 @@ export default function GenerateAI() {
             <button 
               type="submit" 
               aria-label="Enviar"
-              className={`cursor-pointer absolute top-1/2 right-5 transform -translate-x-1/2 -translate-y-1/2`}
+              className={`cursor-pointer absolute top-1/2 right-5 transform -translate-x-1/2 -translate-y-1/2 ${isGenereting ? 'cursor-not-allowed opacity-50': ''}`}
+              disabled={isGenereting}
             >
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5"
                 stroke="currentColor" className="w-10 h-10">
@@ -48,9 +51,9 @@ export default function GenerateAI() {
             </button>
           </div>
         </form>
-
+        {isGenereting && <p className="text-center">Generando...</p>}
         <div className="py-10 whitespace-pre-wrap">
-
+          {recipe}
         </div>
       </div>
 
